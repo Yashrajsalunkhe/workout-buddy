@@ -1,0 +1,39 @@
+w{% extends 'base.html' %}
+
+{% block title %}Add Exercise - Workout Buddy{% endblock %}
+
+{% block content %}
+<h1>Add Exercise</h1>
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input class="form-control" name="name" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" name="description"></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Steps</label>
+    <textarea class="form-control" name="steps"></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Video URL</label>
+    <input class="form-control" name="video_url">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Image URL</label>
+    <input class="form-control" name="image_url">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Muscle</label>
+    <select class="form-select" name="muscle_id" required>
+      {% for m in muscles %}
+      <option value="{{ m.id }}">{{ m.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">Add</button>
+</form>
+
+{% endblock %}

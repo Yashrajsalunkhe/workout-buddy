@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Workouts - Workout Buddy{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h1><i class="fas fa-running"></i> Workout Programs</h1>
+      <p class="lead text-muted">Browse and log structured workout routines</p>
+    </div>
+    <div class="col-md-4 text-end">
+      {% if current_user %}
+      <a href="{{ url_for('create_workout') }}" class="btn btn-primary">
+        <i class="fas fa-plus-circle"></i> Create New Workout
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if workouts %}
+    <div class="row g-4">
+      {% for w in workouts %}
+      <div class="col-md-6 col-lg-4">
+        <div class="workout-card">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5><i class="fas fa-clipboard-list"></i> {{ w.name }}</h5>
+            {% if w.user_id %}
+              <span class="badge bg-primary"><i class="fas fa-user"></i> Custom</span>
+            {% else %}
+              <span class="badge bg-success"><i class="fas fa-globe"></i> Public</span>
+            {% endif %}
+          </div>
+          <p class="text-muted mb-3">{{ w.description or 'No description' }}</p>
+          {% if w.user_id %}
+            <small class="text-muted d-block mb-2"><i class="fas fa-user-circle"></i> By {{ w.owner.username }}</small>
+          {% endif %}
+          <a class="btn btn-primary w-100" href="{{ url_for('log_workout', workout_id=w.id) }}">
+            <i class="fas fa-check-circle"></i> Log This Workout
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="icon"><i class="fas fa-inbox"></i></div>
+      <h3>No workouts yet</h3>
+      <p>Be the first to create a workout program!</p>
+      {% if current_user %}
+      <a href="{{ url_for('create_workout') }}" class="btn btn-primary">
+        <i class="fas fa-plus-circle"></i> Create First Workout
+      </a>
+      {% else %}
+      <a href="{{ url_for('register') }}" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Register to Create Workouts
+      </a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

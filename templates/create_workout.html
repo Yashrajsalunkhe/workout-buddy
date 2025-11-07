@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Workout - Workout Buddy{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a></li>
+          <li class="breadcrumb-item"><a href="{{ url_for('workouts_list') }}">Workouts</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Create</li>
+        </ol>
+      </nav>
+
+      <div class="card shadow">
+        <div class="card-body p-5">
+          <h1 class="mb-4"><i class="fas fa-plus-circle"></i> Create New Workout</h1>
+          <p class="text-muted mb-4">Build your custom workout routine by selecting exercises</p>
+          
+          <form method="POST">
+            <div class="mb-4">
+              <label class="form-label"><i class="fas fa-heading"></i> Workout Name</label>
+              <input class="form-control" name="name" placeholder="e.g., Monday Upper Body" required>
+            </div>
+            
+            <div class="mb-4">
+              <label class="form-label"><i class="fas fa-align-left"></i> Description</label>
+              <textarea class="form-control" name="description" rows="3" placeholder="Describe your workout routine..."></textarea>
+            </div>
+            
+            <div class="mb-4">
+              <label class="form-label"><i class="fas fa-dumbbell"></i> Select Exercises</label>
+              <p class="small text-muted">Hold Ctrl (Windows) or Cmd (Mac) to select multiple exercises</p>
+              <select class="form-select" name="exercise_ids" multiple size="8" style="height: auto;">
+                {% for ex in exercises %}
+                <option value="{{ ex.id }}">{{ ex.name }} ({{ ex.muscle.name }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary btn-lg" type="submit">
+                <i class="fas fa-check-circle"></i> Create Workout
+              </button>
+              <a href="{{ url_for('workouts_list') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-times"></i> Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

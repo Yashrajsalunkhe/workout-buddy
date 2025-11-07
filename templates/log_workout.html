@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Log Workout - Workout Buddy{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a></li>
+          <li class="breadcrumb-item"><a href="{{ url_for('workouts_list') }}">Workouts</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Log</li>
+        </ol>
+      </nav>
+
+      <div class="card shadow">
+        <div class="card-body p-5">
+          <h1 class="mb-3"><i class="fas fa-clipboard-check"></i> Log Workout</h1>
+          <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> <strong>{{ workout.name }}</strong>
+            <p class="mb-0 mt-2">{{ workout.description or 'Complete this workout and record your progress!' }}</p>
+          </div>
+          
+          <form method="POST">
+            <div class="mb-4">
+              <label class="form-label"><i class="fas fa-clock"></i> Duration (minutes)</label>
+              <input class="form-control" name="duration" type="number" min="0" placeholder="How long did you exercise?" value="30">
+              <small class="text-muted">Optional: Enter workout duration</small>
+            </div>
+            
+            <div class="mb-4">
+              <label class="form-label"><i class="fas fa-sticky-note"></i> Notes</label>
+              <textarea class="form-control" name="notes" rows="4" placeholder="How did it go? Record sets, reps, weights, or how you felt..."></textarea>
+              <small class="text-muted">Optional: Add any notes about your workout</small>
+            </div>
+            
+            <div class="d-grid gap-2">
+              <button class="btn btn-success btn-lg" type="submit">
+                <i class="fas fa-check-circle"></i> Save Workout Log
+              </button>
+              <a href="{{ url_for('workouts_list') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Workouts
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

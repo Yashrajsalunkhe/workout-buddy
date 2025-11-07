@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ exercise.name }} - Workout Buddy{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a></li>
+      <li class="breadcrumb-item"><a href="{{ url_for('muscle', muscle_id=exercise.muscle_id) }}">{{ exercise.muscle.name }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ exercise.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row">
+    <div class="col-lg-8">
+      <h1><i class="fas fa-fire"></i> {{ exercise.name }}</h1>
+      <p class="lead">{{ exercise.description }}</p>
+      
+      {% if exercise.image_url %}
+      <div class="card mb-4">
+        <img src="{{ exercise.image_url }}" alt="{{ exercise.name }}" class="card-img-top">
+      </div>
+      {% endif %}
+
+      {% if exercise.video_url %}
+      <div class="video-container mb-4">
+        <div class="ratio ratio-16x9">
+          <iframe src="{{ youtube_url_to_embed(exercise.video_url) }}" title="{{ exercise.name }} video" allowfullscreen></iframe>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="exercise-steps">
+        <h4><i class="fas fa-list-ol"></i> How to Perform</h4>
+        <pre>{{ exercise.steps }}</pre>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-info-circle"></i> Exercise Info</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><strong><i class="fas fa-bullseye"></i> Target:</strong> {{ exercise.muscle.name }}</li>
+            <li class="mb-2"><strong><i class="fas fa-dumbbell"></i> Type:</strong> {{ exercise.muscle.name }} Exercise</li>
+          </ul>
+          <a href="{{ url_for('muscle', muscle_id=exercise.muscle_id) }}" class="btn btn-outline-primary w-100 mt-3">
+            <i class="fas fa-arrow-left"></i> More {{ exercise.muscle.name }} Exercises
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
